@@ -166,7 +166,7 @@ This project demonstrates practical experience with:
 
 ## License
 
-This project was created for educational and internship purposes.
+This project was created by Sai Varshini and Guided by Prodigy_Team.
 
 
 
