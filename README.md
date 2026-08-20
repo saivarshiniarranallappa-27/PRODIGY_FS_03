@@ -1,39 +1,172 @@
 # Harbor & Pine Market
 
-A polished local retail storefront using Vanilla HTML/CSS/JS, Express, and Mongoose.
+Harbor & Pine Market is a full-stack e-commerce application created for the **PRODIGY InfoTech Full Stack Web Development Internship, Task 3**. It is designed for a local retail store and demonstrates a responsive product catalog, shopping cart, checkout workflow, order tracking, and customer reviews.
 
-## Project structure
+## Internship Task
+
+Build a simple, clean, and visually appealing e-commerce web application using HTML, CSS, Vanilla JavaScript, Node.js, Express, and MongoDB. The application should provide:
+
+- A product catalog with images, prices, ratings, and add-to-cart actions.
+- Product details with descriptions, stock status, image gallery, and reviews.
+- Search, category, price, stock, and sorting controls.
+- A cart drawer with quantities, subtotal, tax, and total.
+- Checkout with customer name, delivery address, and contact details.
+- Order tracking by Order ID.
+- Review submission stored in MongoDB.
+
+This project implements those requirements with a responsive, mobile-friendly storefront interface.
+
+## Live Preview Screenshots
+
+Replace any image in the `git_images` folder with an updated screenshot using the same filename. The six placeholders below are ready for internship documentation or presentation use.
+
+### Homepage
+
+![Harbor & Pine homepage](git_images/Homepage.png)
+
+### Product Catalog
+
+![Product catalog with filters](git_images/Products.png)
+
+### Shopping Cart
+
+![Shopping cart drawer](git_images/Cart.png)
+
+### Checkout and Order Placement
+
+![Checkout and order placement](git_images/Order%20place.png)
+
+### Order Tracking
+
+![Order tracking screen](git_images/Order%20Tracking.png)
+
+### Customer Reviews
+
+![Customer review interface](git_images/Reviews.png)
+
+## Features
+
+### Product Catalog
+
+- Responsive product card grid.
+- Product images, names, categories, prices, stock status, and star ratings.
+- Real-time product search.
+- Category, price-range, and in-stock filters.
+- Sorting by featured order, price, or rating.
+
+### Product Details and Reviews
+
+- Product detail modal with description and availability.
+- Image gallery with selectable thumbnails.
+- Existing customer reviews and star ratings.
+- Review form saved through the Express API and MongoDB.
+
+### Cart and Checkout
+
+- Slide-out shopping cart drawer.
+- Add, remove, and adjust item quantities.
+- Automatic subtotal, 8.25% local tax, and total calculation.
+- Checkout form for customer name, address, and contact details.
+- Order ID generated after successful checkout.
+
+### Order Tracking
+
+- Track orders using the generated Order ID.
+- Displays `Placed`, `Out for Delivery`, or `Delivered` status.
+
+## Technology Stack
+
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript, Fetch API
+- **Backend:** Node.js and Express.js
+- **Database:** MongoDB with Mongoose
+- **Storage:** Browser `localStorage` for the shopping cart
+- **Fonts and imagery:** Google Fonts and Unsplash product imagery
+
+## Project Structure
 
 ```text
-server.js              Express API, MongoDB connection, and demo seed data
+server.js              Express API, MongoDB connection, and catalog seed data
 models/Product.js      Product schema
 models/Order.js        Order and customer schema
 models/Review.js       Review schema
 public/index.html      Storefront markup
 public/styles.css      Responsive visual system and layout
-public/app.js          Fetch-based catalog, cart, checkout, reviews, and tracking
+public/app.js          Catalog, cart, checkout, reviews, and tracking logic
+git_images/             Six README preview images
+.env.example            Environment variable template
 ```
 
-## Setup
+## Setup and Installation
 
-1. Install Node.js 18+ and MongoDB (optional for demo mode).
-2. Run `npm install`.
-3. Copy `.env.example` to `.env` and update `MONGODB_URI` if needed.
-4. Run `npm start` or `npm run dev`.
-5. Open `http://localhost:3000`.
+### Requirements
 
-If MongoDB is unavailable, the server automatically uses an in-memory catalog so the UI can still be previewed. Orders and reviews in that mode reset when the server restarts.
+- Node.js 18 or newer
+- MongoDB running locally, or a MongoDB Atlas connection string
 
-The storefront includes live search, category and price filters, stock filtering, sorting, product detail modals with image galleries, review submission, a persistent browser cart, checkout, and order tracking.
+### Install
 
-## Changing catalog products
+```bash
+npm install
+```
 
-Edit a product's `name` or `image` in the `seedProducts` array in `server.js`, stop the running server, and run `npm start` again. On startup, the server synchronizes the seed fields into the existing MongoDB catalog, so a browser refresh will show the new product content. This startup synchronization is intended for this local demo; a production store should use an authenticated admin update route instead.
+Create a `.env` file from `.env.example`:
 
-## API
+```env
+PORT=3000
+MONGODB_URI=mongodb://127.0.0.1:27017/harbor_pine_market
+```
 
-- `GET /api/products` supports `search`, `category`, `minPrice`, `maxPrice`, `inStock`, and `sort`.
-- `GET /api/products/:id` returns product detail and reviews.
-- `POST /api/orders` places an order.
-- `GET /api/orders/:orderId` tracks an order.
-- `POST /api/reviews` saves a product review.
+Start the application:
+
+```bash
+npm start
+```
+
+For development with automatic restarts:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000` in a browser.
+
+If MongoDB is unavailable, the server uses an in-memory catalog so the interface can still be previewed. Orders and reviews in demo mode reset when the server restarts.
+
+## Changing Product Names and Images
+
+For this local internship demo, edit the `seedProducts` array in `server.js`:
+
+```js
+{
+	name: 'My Updated Product Name',
+	image: 'https://example.com/my-product-image.jpg'
+}
+```
+
+Save the file, stop the running server with `Ctrl+C`, run `npm start` again, and refresh the browser with `Ctrl+F5`. On startup, the application synchronizes the seed catalog into MongoDB while preserving product IDs.
+
+## API Endpoints
+
+- `GET /api/products` fetches products and supports `search`, `category`, `minPrice`, `maxPrice`, `inStock`, and `sort` query parameters.
+- `GET /api/products/:id` returns product details and reviews.
+- `POST /api/orders` creates an order.
+- `GET /api/orders/:orderId` retrieves order status.
+- `POST /api/reviews` stores a customer review.
+
+## Internship Learning Outcomes
+
+This project demonstrates practical experience with:
+
+- Designing a responsive frontend with CSS Grid, Flexbox, CSS variables, and modal interfaces.
+- Connecting a Vanilla JavaScript frontend to REST APIs with the Fetch API.
+- Building Express routes for catalog, order, tracking, and review workflows.
+- Creating and using Mongoose schemas for products, orders, and reviews.
+- Managing client-side cart state with `localStorage`.
+- Handling form validation, API errors, filtering, sorting, and dynamic rendering.
+
+## License
+
+This project was created for educational and internship purposes.
+
+
+
